@@ -16,6 +16,10 @@ on:
 
 jobs:
   scan:
+    # Without this, the called workflow receives the repository's default
+    # GITHUB_TOKEN. contents: read matches the called scan workflow.
+    permissions:
+      contents: read
     uses: blubblub/security-scan/.github/workflows/scan.yml@ci-v1
     with:
       url: ""
